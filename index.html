@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Kasir · Glassmorphism + Boxicons</title>
+  <!-- Boxicons -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <!-- Font Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, #b5d0ff, #d9e9ff);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0, 10, 30, 0.15);
+    }
+
+    .app-container {
+      max-width: 1300px;
+      width: 100%;
+      padding: 24px 22px;
+      transition: all 0.2s;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding: 14px 22px;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      color: #11212e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header i {
+      font-size: 2rem;
+      color: #1e3a5f;
+    }
+
+    .date-badge {
+      background: rgba(255,255,255,0.3);
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #102231;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* Grid utama */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      body { padding: 12px; }
+      .app-container { padding: 18px; }
+    }
+
+    /* Section title */
+    .section-title {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #152a44;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      padding: 18px 10px 16px;
+      text-align: center;
+      transition: transform 0.1s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .product-icon {
+      font-size: 2.6rem;
+      color: #1b3b5c;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0f1e2e;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: #1f3a5f;
+      margin: 10px 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .add-btn {
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #11212e;
+      font-size: 0.9rem;
+      backdrop-filter: blur(5px);
+      transition: 0.15s;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .add-btn:hover {
+      background: white;
+      border-color: white;
+      box-shadow: 0 6px 12px rgba(0,20,40,0.1);
+    }
+
+    /* Keranjang */
+    .cart-panel {
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+      max-height: 700px;
+      overflow-y: auto;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .cart-header h2 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: #14273e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clear-cart {
+      background: none;
+      border: none;
+      color: #512e2e;
+      opacity: 0.85;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+      background: rgba(220, 190, 190, 0.2);
+      transition: 0.1s;
+      font-weight: 500;
+    }
+
+    .clear-cart:hover {
+      background: rgba(190, 70, 70, 0.15);
+      opacity: 1;
+    }
+
+    .cart-items {
+      list-style: none;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .cart-item-info {
+      flex: 2;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: #0e1e2f;
+    }
+
+    .cart-item-price {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 2px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #1d3557;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: rgba(255,255,255,0.6);
+    }
+
+    .item-qty {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .item-total {
+      min-width: 75px;
+      text-align: right;
+      font-weight: 700;
+      color: #0b2542;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #a13d3d;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+    }
+
+    .remove-btn:hover {
+      background: rgba(200, 70, 70, 0.15);
+      color: #b91c1c;
+    }
+
+    .cart-summary {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 2px dashed rgba(255,255,255,0.5);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .summary-total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0a1b30;
+    }
+
+    .checkout-btn {
+      background: rgba(20, 45, 80, 0.8);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      width: 100%;
+      margin-top: 22px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .checkout-btn:hover {
+      background: #112b44;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .empty-cart-message {
+      text-align: center;
+      padding: 30px 10px;
+      color: #2b3e5e;
+      font-style: italic;
+      opacity: 0.8;
+    }
+
+    /* Toast Notification */
+    #toastContainer {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(20, 30, 45, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+      pointer-events: none;
+      animation: fadeInOut 2.2s ease forwards;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(10px); }
+      10% { opacity: 1; transform: translateY(0); }
+      90% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-5px); }
+    }
+
+    /* Modal Struk */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-content {
+      max-width: 460px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      padding: 28px 24px;
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+      color: #0f1f30;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #1e2e44;
+      opacity: 0.7;
+    }
+
+    .receipt-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin: 18px 0;
+      padding-right: 6px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+
+    .receipt-total {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid rgba(0,0,0,0.1);
+      padding-top: 18px;
+    }
+
+    .receipt-date {
+      margin-top: 12px;
+      text-align: right;
+      opacity: 0.7;
+    }
+
+    .btn-print-receipt {
+      background: #1e3a5f;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 50px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Utility */
+    .bx {
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container glass">
+  
+  <!-- Header -->
+  <div class="header glass" style="background: rgba(255,255,255,0.15);">
+    <h1><i class='bx bx-cart-alt'></i> KasirKaca</h1>
+    <div class="date-badge" id="dateDisplay"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-grid">
+    
+    <!-- Daftar Produk -->
+    <div>
+      <div class="section-title">
+        <i class='bx bx-package'></i> 
+        <span>Produk Tersedia</span>
+      </div>
+      <div class="product-grid" id="productList"></div>
+    </div>
+
+    <!-- Keranjang -->
+    <div class="cart-panel glass" style="background: rgba(255,255,255,0.18);">
+      <div class="cart-header">
+        <h2><i class='bx bx-basket'></i> Keranjang</h2>
+        <button class="clear-cart" id="clearCartBtn"><i class='bx bx-trash'></i> Kosongkan</button>
+      </div>
+      
+      <ul class="cart-items" id="cartItemsContainer"></ul>
+      
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotalAmount">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Pajak (11%)</span>
+          <span id="taxAmount">Rp 0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="totalAmount">Rp 0</span>
+        </div>
+      </div>
+      
+      <button class="checkout-btn" id="checkoutBtn"><i class='bx bx-credit-card'></i> Bayar Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer"></div>
+
+<!-- Modal Struk -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><i class='bx bx-receipt'></i> Struk</h3>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <div id="receiptContent">
+      <!-- akan diisi dinamis -->
+    </div>
+    <button class="btn-print-receipt" id="printReceiptBtn"><i class='bx bx-printer'></i> Cetak / Simpan</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- DATA PRODUK ----------
+    const products = [
+      { id: 1, name: 'Kopi Susu', price: 18000, icon: 'bx-coffee' },
+      { id: 2, name: 'Espresso', price: 15000, icon: 'bx-coffee-togo' },
+      { id: 3, name: 'Roti Bakar', price: 22000, icon: 'bx-cake' },
+      { id: 4, name: 'Nasi Goreng', price: 28000, icon: 'bx-dish' },
+      { id: 5, name: 'Ayam Geprek', price: 25000, icon: 'bx-food-menu' },
+      { id: 6, name: 'Es Teh Manis', price: 8000, icon: 'bx-drink' },
+      { id: 7, name: 'Jus Alpukat', price: 20000, icon: 'bx-cocktail' },
+      { id: 8, name: 'Kentang Goreng', price: 16000, icon: 'bx-fries' }
+    ];
+
+    // State
+    let cart = [];
+
+    // DOM elements
+    const productListEl = document.getElementById('productList');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const subtotalEl = document.getElementById('subtotalAmount');
+    const taxEl = document.getElementById('taxAmount');
+    const totalEl = document.getElementById('totalAmount');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const dateDisplay = document.getElementById('dateDisplay');
+    const toastContainer = document.getElementById('toastContainer');
+    const receiptModal = document.getElementById('receiptModal');
+    const receiptContent = document.getElementById('receiptContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const printReceiptBtn = document.getElementById('printReceiptBtn');
+
+    // Tanggal
+    const today = new Date();
+    dateDisplay.textContent = today.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    // ---------- TOAST ----------
+    function showToast(message, icon = 'bx-check') {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<i class='bx ${icon}'></i> ${message}`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 2300);
+    }
+
+    // ---------- RENDER PRODUK ----------
+    function renderProducts() {
+      let html = '';
+      products.forEach(prod => {
+        html += `
+          <div class="product-card glass" data-id="${prod.id}">
+            <div class="product-icon"><i class='bx ${prod.icon}'></i></div>
+            <div class="product-name">${prod.name}</div>
+            <div class="product-price">Rp ${prod.price.toLocaleString('id-ID')}</div>
+            <button class="add-btn" data-id="${prod.id}">
+              <i class='bx bx-plus-circle'></i> Tambah
+            </button>
+          </div>
+        `;
+      });
+      productListEl.innerHTML = html;
+
+      document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = parseInt(btn.dataset.id);
+          addToCart(id);
+        });
+      });
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.add-btn')) return;
+          const id = parseInt(card.dataset.id);
+          addToCart(id);
+        });
+      });
+    }
+
+    // ---------- FUNGSI KERANJANG ----------
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+        showToast(`${product.name} ditambah (${existing.quantity})`, 'bx-plus-medical');
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+        showToast(`${product.name} ditambahkan ke keranjang`, 'bx-cart-add');
+      }
+      renderCart();
+    }
+
+    function updateQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      const newQty = item.quantity + delta;
+      if (newQty <= 0) {
+        removeFromCart(productId);
+      } else {
+        item.quantity = newQty;
+        renderCart();
+        showToast(`${item.name} ${delta>0?'ditambah':'dikurangi'} (${item.quantity})`, delta>0?'bx-up-arrow-alt':'bx-down-arrow-alt');
+      }
+    }
+
+    function removeFromCart(productId) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        cart = cart.filter(i => i.id !== productId);
+        renderCart();
+        showToast(`${item.name} dihapus dari keranjang`, 'bx-trash');
+      }
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      renderCart();
+      showToast('Keranjang dikosongkan', 'bx-trash');
+    }
+
+    // Kalkulasi
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const tax = subtotal * 0.11;
+      const total = subtotal + tax;
+      return { subtotal, tax, total };
+    }
+
+    // Render keranjang
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<li class="empty-cart-message"><i class='bx bx-basket' style="font-size:2rem"></i> Keranjang kosong<br><span class="text-muted">klik produk untuk menambah</span></li>`;
+      } else {
+        let itemsHtml = '';
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          itemsHtml += `
+            <li class="cart-item">
+              <div class="cart-item-info">
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+              </div>
+              <div class="cart-item-actions">
+                <div class="qty-control">
+                  <button class="qty-btn" data-action="decr" data-id="${item.id}"><i class='bx bx-minus'></i></button>
+                  <span class="item-qty">${item.quantity}</span>
+                  <button class="qty-btn" data-action="incr" data-id="${item.id}"><i class='bx bx-plus'></i></button>
+                </div>
+                <div class="item-total">Rp ${itemTotal.toLocaleString('id-ID')}</div>
+                <button class="remove-btn" data-id="${item.id}" title="Hapus"><i class='bx bx-trash-alt'></i></button>
+              </div>
+            </li>
+          `;
+        });
+        cartItemsContainer.innerHTML = itemsHtml;
+
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = parseInt(btn.dataset.id);
+            const delta = btn.dataset.action === 'incr' ? 1 : -1;
+            updateQuantity(id, delta);
+          });
+        });
+
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = parseInt(btn.dataset.id);
+            removeFromCart(id);
+          });
+        });
+      }
+
+      const { subtotal, tax, total } = calculateTotals();
+      subtotalEl.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      taxEl.textContent = `Rp ${tax.toLocaleString('id-ID')}`;
+      totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    // ---------- MODAL STRUK ----------
+    function showReceipt() {
+      if (cart.length === 0) {
+        showToast('Keranjang kosong, tidak bisa cetak struk', 'bx-error');
+        return;
+      }
+
+      const { subtotal, tax, total } = calculateTotals();
+      const dateStr = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' });
+
+      let itemsHtml = '';
+      cart.forEach(item => {
+        itemsHtml += `
+          <div class="receipt-row">
+            <span>${item.name} x${item.quantity}</span>
+            <span>Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+          </div>
+        `;
+      });
+
+      const receiptHTML = `
+        <div style="margin-bottom:8px"><i class='bx bx-store'></i> KasirKaca · Glass POS</div>
+        <div style="font-size:0.9rem; opacity:0.8">${dateStr}</div>
+        <div class="receipt-items">
+          ${itemsHtml}
+        </div>
+        <div class="summary-row"><span>Subtotal</span><span>Rp ${subtotal.toLocaleString('id-ID')}</span></div>
+        <div class="summary-row"><span>Pajak 11%</span><span>Rp ${tax.toLocaleString('id-ID')}</span></div>
+        <div class="receipt-total">
+          <span>TOTAL</span>
+          <span>Rp ${total.toLocaleString('id-ID')}</span>
+        </div>
+        <div class="receipt-date">Terima kasih telah berbelanja ✨</div>
+      `;
+      receiptContent.innerHTML = receiptHTML;
+      receiptModal.classList.add('show');
+      showToast('Struk pembayaran ditampilkan', 'bx-receipt');
+    }
+
+    function closeModal() {
+      receiptModal.classList.remove('show');
+    }
+
+    // Print / simpan struk
+    function printReceipt() {
+      const printWindow = window.open('', '_blank', 'width=400,height=600');
+      const { subtotal, tax, total } = calculateTotals();
+      const dateStr = new Date().toLocaleString('id-ID');
+      let printContent = `
+        <html><head><title>Struk KasirKaca</title>
+        <style>body{font-family:monospace; padding:20px; background:#f4f7fc} .total{font-weight:bold;font-size:1.4em}</style>
+        </head><body>
+        <h2>🧾 KasirKaca</h2><p>${dateStr}</p><hr>`;
+      cart.forEach(i => printContent += `<p>${i.name} x${i.quantity} = Rp ${(i.price*i.quantity).toLocaleString('id-ID')}</p>`);
+      printContent += `<hr><p>Subtotal: Rp ${subtotal.toLocaleString('id-ID')}</p>`;
+      printContent += `<p>Pajak 11%: Rp ${tax.toLocaleString('id-ID')}</p>`;
+      printContent += `<p class="total">TOTAL: Rp ${total.toLocaleString('id-ID')}</p>`;
+      printContent += `<p>--- Terima kasih ---</p></body></html>`;
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.print();
+      showToast('Struk siap dicetak', 'bx-printer');
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    clearCartBtn.addEventListener('click', () => {
+      if (cart.length > 0) {
+        if (confirm('Kosongkan keranjang?')) clearCart();
+      } else {
+        showToast('Keranjang sudah kosong', 'bx-info-circle');
+      }
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Keranjang kosong, tambahkan produk dulu', 'bx-cart');
+        return;
+      }
+      showReceipt();
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    receiptModal.addEventListener('click', (e) => {
+      if (e.target === receiptModal) closeModal();
+    });
+
+    printReceiptBtn.addEventListener('click', printReceipt);
+
+    // Inisialisasi
+    renderProducts();
+    renderCart();
+  })();
+</script>
+</body>
+</html>
